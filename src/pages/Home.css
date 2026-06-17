@@ -1,25 +1,35 @@
-.navbar {
-  background-color: white;
-  border-bottom: 2px solid #ddd;
-  padding: 15px 10px;
-}
-
+/* การจัดวางเมนูพื้นฐาน (สำหรับคอมพิวเตอร์และแท็บเล็ตแนวนอน) */
 .navbar ul {
-  list-style: none;
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 25px;
-  margin: 0;
+  flex-wrap: wrap; /* สำคัญมาก: สั่งให้เมนูปัดตกบรรทัดอัตโนมัติถ้าพื้นที่ไม่พอ */
+  list-style: none;
   padding: 0;
+  margin: 0;
+  background-color: #8b4513; /* โทนสีน้ำตาลให้เข้ากับธีม */
 }
 
 .navbar li {
+  padding: 15px 20px;
+  color: white;
   cursor: pointer;
-  font-size: 18px;
-  font-weight: 500;
+  transition: background-color 0.3s;
 }
 
 .navbar li:hover {
-  color: #8b4513;
+  background-color: #a0522d;
+}
+
+/* 📱 กฎสำหรับหน้าจอมือถือและแท็บเล็ตแนวตั้ง (ความกว้างไม่เกิน 768px) */
+@media (max-width: 768px) {
+  .navbar ul {
+    flex-direction: column; /* เปลี่ยนเมนูให้เรียงจากบนลงล่าง */
+    align-items: stretch;
+  }
+  
+  .navbar li {
+    text-align: center;
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* เพิ่มเส้นคั่นบางๆ ระหว่างเมนู */
+  }
 }
